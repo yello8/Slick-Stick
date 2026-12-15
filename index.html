@@ -21,6 +21,9 @@ header {
   padding: 25px;
   background: #191d25;
   border-bottom: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .logo {
@@ -30,6 +33,25 @@ header {
 }
 
 .logo span { color: #f5a623; }
+
+.header-settings {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #343946;
+  border-radius: 50%;
+  background: #20242c;
+  color: #cbd1dc;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.header-settings svg {
+  width: 21px;
+  height: 21px;
+}
 
 main {
   max-width: 500px;
@@ -85,10 +107,185 @@ button {
 
 .hidden { display: none; }
 
+.settings-main {
+  max-width: 720px;
+  padding-top: 34px;
+  padding-bottom: 50px;
+}
+
+.settings-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.settings-heading h1 {
+  margin: 0 0 6px;
+  font-size: 32px;
+}
+
+.settings-heading p {
+  margin: 0;
+  color: #969daa;
+  font-size: 14px;
+}
+
+.close-settings {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #343946;
+  border-radius: 50%;
+  background: #20242c;
+  color: #cbd1dc;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.settings-card {
+  margin-top: 14px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.settings-card-header {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid #343946;
+}
+
+.settings-card-header h2 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  color: #dfe3ea;
+}
+
+.settings-row {
+  min-height: 68px;
+  padding: 13px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #343946;
+}
+
+.settings-row:last-child {
+  border-bottom: 0;
+}
+
+.settings-row-copy {
+  min-width: 0;
+}
+
+.settings-row-copy strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.settings-row-copy span {
+  display: block;
+  color: #969daa;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.settings-row button {
+  width: auto;
+  min-width: 82px;
+  margin: 0;
+  padding: 9px 12px;
+  background: #343b46;
+  color: #fff;
+  font-size: 13px;
+}
+
+.toggle {
+  position: relative;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #484f5d;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f7f8fa;
+  box-shadow: 0 2px 5px rgba(0,0,0,.25);
+  transition: transform 160ms ease;
+}
+
+.toggle.active {
+  background: #f5a623;
+}
+
+.toggle.active::after {
+  transform: translateX(20px);
+}
+
+.danger-row {
+  border-top: 1px solid #343946;
+}
+
+.danger-row button {
+  background: #3a2528;
+  color: #ff9b9b;
+}
+
+@media (max-width: 560px) {
+  header { padding: 18px 16px; }
+  main { padding-left: 14px; padding-right: 14px; }
+  .settings-heading h1 { font-size: 27px; }
+  .settings-row { padding: 12px 16px; }
+  .settings-card-header { padding-left: 16px; padding-right: 16px; }
+}
+
 #message {
   color: #f5a623;
   line-height: 1.5;
   font-size: 14px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 20;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  border: 1px solid #444a58;
+  border-radius: 8px;
+  background: #242933;
+  color: #f3f5f7;
+  font-size: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 footer {
@@ -103,12 +300,17 @@ footer {
 
 <header>
   <div class="logo">SLICK <span>STICK</span></div>
-  <small>POOL TOURNAMENTS</small>
+  <button class="header-settings" onclick="openSettings()" aria-label="Open settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.04 1.56V19.6h-2v-.08a1.7 1.7 0 0 0-1.04-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.4 15a1.7 1.7 0 0 0-1.56-1.04H7.76v-2h.08A1.7 1.7 0 0 0 9.4 10.92a1.7 1.7 0 0 0-.34-1.88l-.06-.06L10.42 7.56l.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1.04-1.56V6.32h2v.08a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.04h.08v2h-.08A1.7 1.7 0 0 0 19.4 15Z"></path>
+    </svg>
+  </button>
 </header>
 
 <main>
 
-<section class="hero">
+<section id="homeView" class="hero">
   <div class="ball">🎱</div>
   <h1>PLAY. COMPETE. WIN.</h1>
   <p class="subtitle">
@@ -133,6 +335,7 @@ footer {
 <section id="dashboard" class="card hidden">
   <h2>WELCOME TO SLICK STICK</h2>
   <p id="playerEmail"></p>
+  <button onclick="openSettings()">ACCOUNT SETTINGS</button>
   <button onclick="logout()">SIGN OUT</button>
 </section>
 
@@ -146,7 +349,72 @@ footer {
 
 </main>
 
+<main id="settingsView" class="settings-main hidden">
+  <div class="settings-heading">
+    <div>
+      <h1>Settings</h1>
+      <p>Manage your account and app preferences</p>
+    </div>
+    <button class="close-settings" onclick="closeSettings()" aria-label="Close settings">&times;</button>
+  </div>
+
+  <section class="card settings-card">
+    <div class="settings-card-header"><h2>ACCOUNT</h2></div>
+    <div class="settings-row">
+      <div class="settings-row-copy">
+        <strong>Profile</strong>
+        <span id="settingsProfile">Player account</span>
+      </div>
+      <button onclick="showToast('Profile editing is coming soon.')">Edit</button>
+    </div>
+    <div class="settings-row">
+      <div class="settings-row-copy">
+        <strong>Password</strong>
+        <span>Last changed 90 days ago</span>
+      </div>
+      <button onclick="showToast('Password reset is available from login.')">Change</button>
+    </div>
+  </section>
+
+  <section class="card settings-card">
+    <div class="settings-card-header"><h2>PREFERENCES</h2></div>
+    <div class="settings-row">
+      <div class="settings-row-copy">
+        <strong>Tournament updates</strong>
+        <span>Bracket and match notifications</span>
+      </div>
+      <button class="toggle active" role="switch" aria-checked="true" aria-label="Tournament updates" onclick="togglePreference(this)"></button>
+    </div>
+    <div class="settings-row">
+      <div class="settings-row-copy">
+        <strong>Team activity</strong>
+        <span>Invites and roster changes</span>
+      </div>
+      <button class="toggle active" role="switch" aria-checked="true" aria-label="Team activity" onclick="togglePreference(this)"></button>
+    </div>
+    <div class="settings-row">
+      <div class="settings-row-copy">
+        <strong>Dark appearance</strong>
+        <span>Use the Slick Stick dark theme</span>
+      </div>
+      <button class="toggle active" role="switch" aria-checked="true" aria-label="Dark appearance" onclick="togglePreference(this)"></button>
+    </div>
+  </section>
+
+  <section class="card settings-card danger-row">
+    <div class="settings-row">
+      <div class="settings-row-copy">
+        <strong>Sign out</strong>
+        <span>Sign out of this device</span>
+      </div>
+      <button onclick="logout()">Sign out</button>
+    </div>
+  </section>
+</main>
+
 <footer>SLICK STICK © 2026</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 const SUPABASE_URL =
@@ -162,6 +430,14 @@ const db = window.supabase.createClient(
 
 function showMessage(message) {
   document.getElementById('message').textContent = message;
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('visible');
+  clearTimeout(showToast.timeout);
+  showToast.timeout = setTimeout(() => toast.classList.remove('visible'), 2600);
 }
 
 async function register() {
@@ -259,6 +535,7 @@ async function logout() {
     return;
   }
 
+  closeSettings();
   await updateScreen();
 }
 
@@ -276,8 +553,38 @@ async function updateScreen() {
   if (loggedIn) {
     document.getElementById('playerEmail').textContent =
       data.session.user.email;
+    document.getElementById('settingsProfile').textContent =
+      data.session.user.email;
   }
 }
+
+function openSettings() {
+  document.getElementById('settingsView').classList.remove('hidden');
+  document.getElementById('homeView').classList.add('hidden');
+  document.querySelector('main:not(.settings-main)').classList.add('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeSettings() {
+  document.getElementById('settingsView').classList.add('hidden');
+  document.querySelector('main:not(.settings-main)').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function togglePreference(toggle) {
+  const active = toggle.classList.toggle('active');
+  toggle.setAttribute('aria-checked', String(active));
+  localStorage.setItem(toggle.getAttribute('aria-label'), String(active));
+}
+
+document.querySelectorAll('.toggle').forEach(toggle => {
+  const saved = localStorage.getItem(toggle.getAttribute('aria-label'));
+  if (saved !== null) {
+    const active = saved === 'true';
+    toggle.classList.toggle('active', active);
+    toggle.setAttribute('aria-checked', String(active));
+  }
+});
 
 db.auth.onAuthStateChange(() => {
   updateScreen();
